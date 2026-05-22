@@ -15,9 +15,9 @@ export default function Observatories() {
   const [site, setSite] = useState('accra');
   const { colors: C } = useTheme();
   const KIND_COLOR: Record<Booth['kind'], string> = {
-    Dome: C.accent,
+    'Immersive Dome': C.accent,
     Terrace: C.neon,
-    'VR Lab': C.purple,
+    Telescope: C.purple,
     Suite: C.ghanaY,
   };
   const s = useMemo(
@@ -164,7 +164,7 @@ export default function Observatories() {
         <View style={s.bannerStats}>
           <View style={{ alignItems: 'flex-end' }}>
             <Text style={s.bStatN}>{active.scopes}</Text>
-            <Text style={s.bStatL}>SCOPES</Text>
+            <Text style={s.bStatL}>ROOMS</Text>
           </View>
           <View style={{ alignItems: 'flex-end' }}>
             <Text style={s.bStatN}>{active.bookings}</Text>
@@ -210,12 +210,17 @@ export default function Observatories() {
             }
           >
             <View style={[s.boothIcon, { backgroundColor: color + '1c', borderColor: color + '55' }]}>
-              <Icon.dome size={22} color={color} />
+              {b.kind === 'Telescope' ? (
+                <Icon.telescope size={22} color={color} />
+              ) : (
+                <Icon.dome size={22} color={color} />
+              )}
             </View>
             <View style={{ flex: 1 }}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                 <Text style={s.boothName}>{b.name}</Text>
                 {b.premium && <Pill label="VIP" color={C.ghanaY} />}
+                {b.scarce && <Pill label="1 ONLY" color={C.purple} />}
               </View>
               <Text style={s.boothMeta}>
                 {b.kind} · {b.scope}

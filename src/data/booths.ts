@@ -1,41 +1,30 @@
-// Booths (viewing domes) and their seat maps, per observatory site.
-// Occupancy is deterministic per (site, booth, date) so the map is stable
-// within a session but differs by night — good enough for the MVP demo.
+// Viewing rooms and their seat maps, per observatory site.
+// The hero room is the Immersive Dome — an LED-walled, surround-sound theatre
+// that projects astronomy in pop-out 3D. The single real Telescope is a scarce,
+// limited-capacity add-on at the Accra flagship only. Occupancy is deterministic
+// per (site, room, date) so the map is stable within a session but differs by
+// night — good enough for the MVP demo.
 
 export type Booth = {
   id: string;
   name: string;
-  kind: 'Dome' | 'Terrace' | 'VR Lab' | 'Suite';
-  scope: string;
+  kind: 'Immersive Dome' | 'Telescope' | 'Terrace' | 'Suite';
+  scope: string; // the instrument / system that drives the room
   rows: number;
   cols: number;
   premium?: boolean;
+  scarce?: boolean; // the real telescope — tiny capacity, weather-dependent
 };
 
+// Accra flagship is the only live site for now; other cities are "coming soon"
+// (see content.ts LOCATIONS) and intentionally have no bookable rooms yet.
 export const BOOTHS: Record<string, Booth[]> = {
   accra: [
-    { id: 'A', name: 'Dome A · Flagship', kind: 'Dome', scope: '16" Reflector', rows: 5, cols: 6 },
-    { id: 'B', name: 'Dome B', kind: 'Dome', scope: '10" SCT', rows: 4, cols: 6 },
-    { id: 'T', name: 'Sky Terrace', kind: 'Terrace', scope: 'Open sky + binos', rows: 3, cols: 8 },
-    { id: 'V', name: 'VR Lab', kind: 'VR Lab', scope: 'Holographic dome', rows: 3, cols: 5 },
-    { id: 'S', name: 'VIP Suite', kind: 'Suite', scope: 'Private 14" APO', rows: 2, cols: 3, premium: true },
-  ],
-  kumasi: [
-    { id: 'A', name: 'Dome A', kind: 'Dome', scope: '12" SCT', rows: 4, cols: 6 },
-    { id: 'T', name: 'Sky Terrace', kind: 'Terrace', scope: 'Open sky + binos', rows: 3, cols: 7 },
-    { id: 'V', name: 'VR Lab', kind: 'VR Lab', scope: 'Holographic dome', rows: 3, cols: 5 },
-  ],
-  tamale: [
-    { id: 'A', name: 'Dome A', kind: 'Dome', scope: '10" SCT', rows: 4, cols: 5 },
-    { id: 'T', name: 'Sky Terrace', kind: 'Terrace', scope: 'Open sky + binos', rows: 3, cols: 6 },
-  ],
-  takoradi: [
-    { id: 'A', name: 'Dome A', kind: 'Dome', scope: '10" Dobsonian', rows: 4, cols: 5 },
-    { id: 'T', name: 'Sky Terrace', kind: 'Terrace', scope: 'Open sky + binos', rows: 3, cols: 6 },
-  ],
-  cape: [
-    { id: 'A', name: 'Dome A', kind: 'Dome', scope: '10" SCT', rows: 4, cols: 5 },
-    { id: 'T', name: 'Sky Terrace', kind: 'Terrace', scope: 'Open sky + binos', rows: 3, cols: 6 },
+    { id: 'D', name: 'Immersive Dome · Flagship', kind: 'Immersive Dome', scope: 'Wraparound LED + surround 3D', rows: 5, cols: 8 },
+    { id: 'D2', name: 'Immersive Dome B', kind: 'Immersive Dome', scope: 'LED dome + surround 3D', rows: 4, cols: 7 },
+    { id: 'T', name: 'Sky Terrace', kind: 'Terrace', scope: 'Open sky + binoculars', rows: 3, cols: 8 },
+    { id: 'X', name: 'Telescope Deck', kind: 'Telescope', scope: 'Our one real 16" reflector', rows: 2, cols: 4, scarce: true },
+    { id: 'S', name: 'VIP Dome Suite', kind: 'Suite', scope: 'Private LED pod + host', rows: 2, cols: 3, premium: true },
   ],
 };
 

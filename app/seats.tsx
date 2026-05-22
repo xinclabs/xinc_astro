@@ -139,10 +139,12 @@ export default function Seats() {
             {b.kind} · {b.scope} · {open} of {b.rows * b.cols} open
           </Text>
 
-          {/* The scope / screen */}
+          {/* The screen / instrument the seats face */}
           <View style={st.scope}>
             <Icon.telescope size={18} color={C.accent} />
-            <Text style={st.scopeT}>TELESCOPE / DOME SCREEN</Text>
+            <Text style={st.scopeT}>
+              {b.kind === 'Telescope' ? 'REAL TELESCOPE' : 'IMMERSIVE LED SCREEN'}
+            </Text>
           </View>
           <View style={st.curve} />
 

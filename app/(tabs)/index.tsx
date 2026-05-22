@@ -17,6 +17,7 @@ import { Starfield } from '@/src/components/Starfield';
 import { BottomSafeAreaFill, Btn, ThemeToggle } from '@/src/components/UI';
 import { GlassCard, Pill, PriceChip, Divider, ScrollCue, HeroImage } from '@/src/components/Bits';
 import { LogoAstroMini, PoweredByLabs, PartnersFooter } from '@/src/components/Brand';
+import { ImmersiveDome } from '@/src/components/ImmersiveDome';
 import { XincLabsMark } from '@/src/components/Logo';
 import { Icon } from '@/src/components/Icons';
 import { planetList, PLANETS } from '@/src/data/planets';
@@ -301,16 +302,16 @@ export default function Home() {
             <View style={s.heroBody}>
               <Pill label="Tonight · Accra flagship dome · Live" color={C.live} />
               <Text style={s.heroTitle}>
-                See the universe.{'\n'}
-                <Text style={{ color: C.accent }}>For real.</Text>
+                Step into space.{'\n'}
+                <Text style={{ color: C.accent }}>In 3D.</Text>
               </Text>
               <Text style={s.heroSub}>
-                Africa&apos;s cinematic observatory network. Professional telescopes, immersive VR
-                domes, unforgettable nights across Ghana.
+                Ghana&apos;s immersive space theatre — wraparound LED, surround sound, and
+                pop-out 3D astronomy. Plus a real telescope on clear nights.
               </Text>
               <View style={s.heroBtns}>
                 <Btn
-                  label="Book tonight"
+                  label="Book the dome"
                   size="lg"
                   style={{ flex: 1 }}
                   onPress={() => openBooking()}
@@ -331,10 +332,24 @@ export default function Home() {
 
         {/* ───── Stats strip ───── */}
         <View style={s.statsStrip}>
-          <Stat n="5" l="Observatories" icon="dome" />
+          <Stat n="3D" l="Pop-out dome" icon="dome" />
           <Stat n="4.9★" l="Guest rating" icon="star" />
           <Stat n="12k+" l="Nights booked" icon="ticket" />
         </View>
+
+        {/* ───── Immersive Dome hero ───── */}
+        <Section
+          eyebrow="The flagship · Accra"
+          title="The"
+          accent="Immersive Dome"
+          sub="Our space theatre wraps you in LED and surround sound, projecting planets and galaxies in pop-out 3D — no headsets, runs any weather."
+        >
+          <ImmersiveDome
+            planetId="saturn"
+            backdropId="andromeda"
+            onPress={() => openBooking()}
+          />
+        </Section>
 
         {/* ───── Tonight ───── */}
         <Section eyebrow="Tonight · Live boarding" title="Sessions" accent="going up">
@@ -398,7 +413,7 @@ export default function Home() {
           eyebrow="Experiences · Choose your sky"
           title={String(totalBodies)}
           accent="universes"
-          sub="Real photons. Tap to see what waits in the eyepiece."
+          sub="Tap any world to see how it fills the dome in pop-out 3D."
         >
           <View style={{ gap: 14 }}>
             {planetList()
@@ -438,7 +453,7 @@ export default function Home() {
         </Section>
 
         {/* ───── Observatories ───── */}
-        <Section eyebrow="Network · 5 cities" title="Five domes." accent="One Ghana.">
+        <Section eyebrow="The network · Scaling" title="One dome live." accent="Ghana next.">
           {LOCATIONS.slice(0, 4).map((l) => (
             <Pressable
               key={l.id}
@@ -506,8 +521,8 @@ export default function Home() {
         <Section
           eyebrow="Signature events"
           title="Date night."
-          accent="Cinema. VR."
-          sub="Curated nights built around the sky."
+          accent="Cinema. 3D."
+          sub="Curated nights built around the dome."
         >
           <ScrollView
             horizontal

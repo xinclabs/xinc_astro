@@ -95,8 +95,8 @@ export default function Events() {
               More than a <Text style={{ color: C.accent }}>look</Text>
             </Text>
             <Text style={s.sub}>
-              Curated nights — date nights, open-air cinema, the VR lab and more. Built around the
-              sky, not just pointed at it.
+              Curated nights — date nights, dome cinema, 3D galaxy flights and more. Built around the
+              dome, not just pointed at the sky.
             </Text>
           </View>
 

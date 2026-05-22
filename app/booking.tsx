@@ -94,7 +94,7 @@ export default function Booking() {
       sessionTitle: title,
       date: n.date,
       time: event ? event.duration : TIMES[time],
-      booth: preBooth ?? (event ? `${event.badge} · Accra` : 'Dome A · Accra'),
+      booth: preBooth ?? (event ? `${event.badge} · Accra` : 'Immersive Dome · Accra'),
       site: params.site,
       seats: preSeats ?? undefined,
       targets,
@@ -330,7 +330,7 @@ export default function Booking() {
                 )}
                 <SRow l="Night" v={NIGHTS[night].date} />
                 <SRow l="Window" v={event ? event.duration : TIMES[time]} />
-                <SRow l="Location" v={preBooth ?? 'Dome A · Accra'} />
+                <SRow l="Location" v={preBooth ?? 'Immersive Dome · Accra'} />
                 {preSeats ? (
                   <SRow l="Seats" v={preSeats.join(', ')} />
                 ) : (

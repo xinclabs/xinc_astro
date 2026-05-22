@@ -82,7 +82,7 @@ export default function Pricing() {
 
       <GlassCard style={s.heroCard}>
         <Text style={s.title}>Transparent pricing</Text>
-        <Text style={s.sub}>Every ticket includes expert guidance, pro scopes, and sky cinema.</Text>
+        <Text style={s.sub}>Every ticket includes expert guidance, the immersive dome, and pop-out 3D astronomy.</Text>
         <View style={s.heroRow}>
           <View style={s.heroStat}>
             <Text style={s.heroStatN}>GH₵80+</Text>
